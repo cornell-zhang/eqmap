@@ -187,9 +187,9 @@ module \$or (
           .B_WIDTH (B_WIDTH),
           .Y_WIDTH (Y_WIDTH)
       ) _TECHMAP_REPLACE_ (
-          .A(A),
-          .B(B),
-          .Y(Y)
+          .A1(A),
+          .A2(B),
+          .ZN(Y)
       );
     end else begin : BLOCK2
       NOR _TECHMAP_REPLACE_INV (

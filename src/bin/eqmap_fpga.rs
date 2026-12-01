@@ -50,6 +50,10 @@ struct Args {
     #[arg(long)]
     report: Option<PathBuf>,
 
+    /// Write simlib.v (cell library definitions) to this path
+    #[arg(long)]
+    simlib: Option<PathBuf>,
+
     /// If provided, output a condensed JSON file with the e-graph
     #[cfg(feature = "graph_dumps")]
     #[arg(long)]
@@ -138,6 +142,13 @@ fn xilinx_overrides(id: &Identifier, cell: &PrimitiveCell) -> Option<PrimitiveCe
 fn main() -> std::io::Result<()> {
     let args = Args::parse();
     logger_init(args.verbose);
+
+    // write the generated simlib.v and stop, don't actually run the eqmap flow?
+    // all we do is generate simlib.v to the inputted path when the user uses --simlib flag
+    if let Some(path) = &args.simlib {
+        std::fs::write(path, safety_pass::generate_simlib())?;
+        return Ok(());
+    }
 
     if cfg!(debug_assertions) {
         warn!("Debug assertions are enabled");

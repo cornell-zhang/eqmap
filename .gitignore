@@ -1,2 +1,4 @@
 /target
 *.dot
+*.simlib.v
+simlib.v
