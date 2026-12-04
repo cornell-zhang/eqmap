@@ -1,4 +1,3 @@
-
 // RUN: eqmap_fpga %s --verify --disassemble INV,AND -s 80000 -n 40 -t 2 2>>/dev/null | FileCheck %s
 
 module full_adder (
@@ -20,39 +19,39 @@ module full_adder (
   output cout;
   wire cout;
 
-  AND2 _05_ (
-      .A(a),
-      .B(b),
-      .Y(_00_)
+    AND2 _05_ (
+      .A1(a),
+      .A2(b),
+      .ZN(_00_)
   );
   AND2 _06_ (
-      .A(cin),
-      .B(_04_),
-      .Y(_01_)
+      .A1(cin),
+      .A2(_04_),
+      .ZN(_01_)
   );
   NOT _07_ (
       .A(_02_),
       .Y(cout)
   );
   NOR2 _08_ (
-      .A(_00_),
-      .B(_01_),
-      .Y(_02_)
+      .A1(_00_),
+      .A2(_01_),
+      .ZN(_02_)
   );
   XOR2 _09_ (
       .A(a),
       .B(b),
-      .Y(_03_)
+      .Z(_03_)
   );
   XOR2 _10_ (
       .A(_03_),
       .B(cin),
-      .Y(s)
+      .Z(s)
   );
   XOR2 _11_ (
       .A(a),
       .B(b),
-      .Y(_04_)
+      .Z(_04_)
   );
 
   // CHECK: NOT #(

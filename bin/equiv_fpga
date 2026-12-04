@@ -22,10 +22,11 @@ fi
 
 echo "Checking $1 against $2 (golden model)"
 
-SCRIPT=${1}.equiv.ys
+SCRIPT=${1}.equiv.ys # generate a simlib now
 if [ -z $SIMLIB ]; then
-    SIMLIB="$(dirname $0)/../verilog/simlib.v"
-    SIMLIB="$(realpath $SIMLIB)"
+    SIMLIB=${1}.simlib.v
+    eqmap_fpga --simlib $SIMLIB
+    trap "rm -f $SIMLIB" EXIT
 fi
 
 echo "read_verilog $SIMLIB" > $SCRIPT
