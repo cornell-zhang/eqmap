@@ -1,6 +1,6 @@
 [package]
 name = "eqmap"
-version = "0.10.3"
+version = "0.10.4"
 edition = "2024"
 default-run = "eqmap_fpga"
 license = "Apache-2.0"
@@ -13,7 +13,7 @@ categories = [
 
 description = "EqMap: Technology Mapping w/ E-Graphs"
 documentation = "https://cornell-zhang.github.io/eqmap/"
-homepage = "https://cornell-zhang.github.io/eqmap/"
+
 include = [
     "Cargo.toml",
     "clippy.toml",
@@ -36,23 +36,23 @@ readme = "README.md"
 repository = "https://github.com/cornell-zhang/eqmap"
 
 [dependencies]
-bitvec = "1.0.1"
-clap = { version = "4.6.1", features = ["derive"] }
+bitvec = "1.1.1"
+clap = { version = "4.6.10", features = ["derive"] }
 egg = "0.11.0"
-indicatif = "0.18.4"
-serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.150"
-toml = "1.1.2"
-thiserror = { version = "2.0.18" }
+indicatif = "0.18.6"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+toml = "1.2.3"
+thiserror = { version = "2.0.21" }
 sv-parser = "0.13.5"
-ctrlc = "3.5.2"
+ctrlc = "3.5.4"
 safety-net = { version = "0.14.0", features = ["graph"] }
-safety-pass = { version = "0.4.15", features = ["id"] }
-good_lp = { version = "1.15.2", optional = true }
-nl-compiler = { version = "0.3.1" }
-log = "0.4.32"
+safety-pass = { version = "0.4.18", features = ["id"] }
+good_lp = { version = "1.15.3", optional = true }
+nl-compiler = { version = "0.3.2" }
+log = "0.4.35"
 simplelog = "0.12.2"
-rand = "0.10.1"
+rand = "0.10.4"
 
 [lints.clippy]
 manual_range_contains = "allow"
